@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta Coderk</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #ffffff;
+      --text: #0f172a;
+    }
+
+    .dark {
+      --bg: #020617;
+      --card: #0f172a;
+      --text: #e2e8f0;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg), #1e293b);
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--card);
+      animation: fadeIn 0.6s ease forwards;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tap {
+      transition: transform 0.15s ease;
+    }
+
+    .tap:active {
+      transform: scale(0.92);
+    }
+
+    /* SWITCH */
+    .switch {
+      width: 50px;
+      height: 26px;
+      background: #cbd5f5;
+      border-radius: 999px;
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      cursor: pointer;
+    }
+
+    .switch::after {
+      content: "";
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: 0.3s;
+    }
+
+    .dark .switch {
+      background: #334155;
+    }
+
+    .dark .switch::after {
+      transform: translateX(24px);
+    }
+
+    /* 🔥 AVATAR PRO */
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .dark .avatar {
+      border: 2px solid #1e293b;
+    }
+  </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+  <div class="relative card w-full max-w-sm md:max-w-md rounded-2xl overflow-hidden">
+
+    <!-- HEADER -->
+    <div class="relative h-40 w-full">
+      <img src="img/header.png" class="absolute inset-0 w-full h-full object-cover">
+
+      <div class="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white text-center px-4">
+        <div onclick="toggleTheme()" class="switch"></div>
+
+        <h1 class="text-lg font-bold">Infraestructura TI</h1>
+        <p class="text-xs text-gray-200">Soluciones de Video Colaboración</p>
+      </div>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="p-5">
+
+      <!-- PERFIL -->
+      <div class="flex justify-between mb-5">
+
+        <div class="flex gap-4 items-center">
+          <img src="img/erk_avatar.jpeg" class="avatar">
+
+          <div>
+            <h2 class="font-bold">Erick Hurtado</h2>
+            <p class="text-sm text-gray-500">
+              Operaciones TI | Ventas TI | Full Stack
+            </p>
+          </div>
+        </div>
+
+        <!-- ICONOS -->
+        <div class="flex flex-col items-center gap-3">
+
+          <a href="https://www.linkedin.com/in/erickmhurtado/" target="_blank" class="tap">
+            <img src="img/linkedin_premium.png" class="w-8">
+          </a>
+
+          <a href="https://tecdataperu.com/" target="_blank" class="tap">
+            <img src="img/tecdata_logo.png" class="w-12 object-contain">
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- EMPRESAS -->
+      <div class="mb-4 text-sm">
+        <strong>Empresas:</strong>
+        <ul>
+          <li>■ Tecdata Perú</li>
+          <li>■ Coderk</li>
+        </ul>
+      </div>
+
+      <!-- DESCRIPCIÓN -->
+      <div class="border rounded-lg p-3 mb-4 text-sm">
+        <strong>Descripción</strong>
+        <p class="mt-1 text-gray-500">
+          Ayudo a empresas a potenciar resultados mediante soluciones tecnológicas combinando desarrollo, ventas y creatividad.
+        </p>
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="space-y-3 mb-4 text-sm">
+
+        <a href="mailto:erickh@tecdataperu.com" class="flex gap-2 items-center text-blue-600">
+          <img src="img/email_icon.png" class="w-5">
+          erickh@tecdataperu.com
+        </a>
+
+        <a href="https://wa.me/51937842695" target="_blank" class="flex gap-2 items-center text-green-600">
+          <img src="img/whatsapp_logo.jpg" class="w-5">
+          (+51) 937 842 695
+        </a>
+
+      </div>
+
+      <!-- NOTAS -->
+      <div class="border-t pt-3 text-sm">
+        <strong>Notas:</strong>
+        <ul class="list-disc ml-4 mt-1">
+          <li>Vivo en Lima, Perú</li>
+          <li>Apasionado por crear y comunicar</li>
+          <li>Construyendo soluciones con propósito</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- BOTÓN QR -->
+    <button onclick="openQR()" 
+      class="tap absolute bottom-4 right-4 bg-slate-800 text-white px-3 py-2 rounded-full flex items-center gap-2 text-xs shadow-lg">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm10-2h6v6h-6V3zm2 2v2h2V5h-2zM3 15h6v6H3v-6zm2 2v2h2v-2H5zm12-2h2v2h-2v-2zm0 4h2v2h-2v-2zm-4-4h2v6h-2v-6z"/>
+      </svg>
+
+      Generar QR
+    </button>
+
+  </div>
+
+  <!-- MODAL QR -->
+  <div id="qrModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-xl text-center">
+      <div id="qrcode"></div>
+      <p class="text-sm mt-2">Escanea para compartir</p>
+
+      <button onclick="closeQR()" class="mt-3 text-red-500 text-sm">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const url = "https://coderk.netlify.app";
+    let qrGenerated = false;
+
+    function openQR() {
+      document.getElementById("qrModal").classList.remove("hidden");
+
+      if (!qrGenerated) {
+        new QRCode(document.getElementById("qrcode"), {
+          text: url,
+          width: 160,
+          height: 160
+        });
+        qrGenerated = true;
+      }
+    }
+
+    function closeQR() {
+      document.getElementById("qrModal").classList.add("hidden");
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("theme", document.body.classList.contains("dark"));
+    }
+
+    if (localStorage.getItem("theme") === "true") {
+      document.body.classList.add("dark");
+    }
+  </script>
+
+</body>
+</html>
